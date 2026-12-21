@@ -15,12 +15,12 @@
 | 实现任务超时、取消、重复请求处理 | 完成任务状态管理 | student.py | `py -3.12 run_public_tests.py` | 已完成，第25、26、28项通过，提交编号5cd756b |
 | 实现节点故障改路及过期回执处理 | 完成资源管理 | student.py | `py -3.12 run_public_tests.py` | 基本功能已完成，相关自拟测试通过 |
 | 实现任务依赖及并行汇合 | 完成等待队列管理 | student.py | `py -3.12 run_public_tests.py` | 基本功能已完成，公开测试第22至24项通过 |
-| 实现五种调度策略 | 完成基本交换功能 | student.py | `py -3.12 demo.py --group 1 --size 20 --seed 42 --trace` | 已实现 static，其余四种策略待完成 |
-| 完成公开测试与自拟测试验证 | 完成交换机核心功能 | student.py、student_tests/test_switch.py | `py -3.12 -m unittest discover -s student_tests -v`、`py -3.12 run_public_tests.py` | 进行中，公开测试28/30，自拟测试3/3，专项回归6/6，受测版本5cd756b |
-| 开发本地网页操作台 | 核心接口及状态快照可正常使用 | frontend/app.py、frontend/README.md | `py -3.12 -m frontend.app` | 待完成 |
-| 进行大规模仿真及自定义策略优化 | 完成五种调度策略 | student.py、results/ | `py -3.12 demo.py --group 8 --size 600 --seed 42` | 待完成 |
+| 实现五种调度策略 | 完成基本交换功能 | student.py | `py -3.12 demo.py --group 1 --size 20 --seed 42 --trace` | 已实现五种策略，版本ef9e435 |
+| 完成公开测试与自拟测试验证 | 完成交换机核心功能 | student.py、student_tests/test_switch.py | `py -3.12 -m unittest discover -s student_tests -v`、`py -3.12 run_public_tests.py` | 公开测试30/30，自拟测试3/3，专项回归6/6，受测版本ef9e435 |
+| 开发本地网页操作台 | 核心接口及状态快照可正常使用 | frontend/、student_tests/evidence/frontend_tests.txt | `py -3.12 -m frontend.app`、`py -3.12 -X utf8 -m frontend.check_console` | 已完成。人工核对六个场景的任务、拓扑与事件日志，自动化检查 10/10 通过，版本 9451788 |
+| 进行大规模仿真及自定义策略优化 | 完成五种调度策略 | student.py、results/ | `py -3.12 demo.py --group 8 --size 600 --seed 42` | 已运行两组仿真，待进一步对照验证 |
 | 完成调度策略对照实验 | 确定实验参数及控制变量 | results/compare.py、results/ | `py -3.12 -m results.compare` | 待完成 |
-| 整理 AI 协作记录与验收记录 | 根据实际开发过程持续记录 | docs/AI_LOG.md、docs/ACCEPTANCE.md | `git log --oneline` | 已记录至5cd756b的超时、取消与回归验证，持续更新 |
+| 整理 AI 协作记录与验收记录 | 根据实际开发过程持续记录 | docs/AI_LOG.md、docs/ACCEPTANCE.md | `git log --oneline` | 已记录至 9451788 的操作台验收，后续补充正式对照实验 |
 | 完成项目报告及最终提交 | 完成功能实现、测试与实验分析 | report/REPORT.docx 及相关项目文件 | `git status`、`git log -1 --oneline` | 待完成 |
 
 ## 一、自拟测试计划
