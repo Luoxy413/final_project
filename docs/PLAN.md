@@ -7,20 +7,20 @@
 | 环境配置及项目初始化 | 安装 Python 3.12 和 Git | 项目仓库 | `git status` | 已完成 |
 | 运行教师基准演示 | 完成项目初始化 | demo.py | `py -3.12 demo.py --baseline --trace` | 已完成，三种策略按时完成率均为87.5% |
 | 运行初始公开测试 | 完成项目初始化 | run_public_tests.py | `py -3.12 run_public_tests.py` | 已完成，初始测试结果为0/30 |
-| 编写系统规格与开发计划 | 阅读项目任务书和交换协议 | docs/SPEC.md、docs/PLAN.md | `git log -1 --oneline` | 待提交 |
-| 编写自拟测试 | 已提交系统规格与开发计划 | student_tests/test_switch.py | `py -3.12 -m unittest discover -s student_tests -v` | 待完成 |
-| 实现节点注册与服务发现 | 完成自拟测试及初始失败记录 | student.py | `py -3.12 run_public_tests.py` | 待完成 |
-| 实现任务派发、结果交付与状态快照 | 完成节点注册与服务发现 | student.py | `py -3.12 run_public_tests.py` | 待完成 |
-| 实现并发控制、等待队列与资源释放 | 完成基本任务接续 | student.py | `py -3.12 run_public_tests.py` | 待完成 |
-| 实现任务超时、取消、重复请求处理 | 完成任务状态管理 | student.py | `py -3.12 run_public_tests.py` | 待完成 |
-| 实现节点故障改路及过期回执处理 | 完成资源管理 | student.py | `py -3.12 run_public_tests.py` | 待完成 |
-| 实现任务依赖及并行汇合 | 完成等待队列管理 | student.py | `py -3.12 run_public_tests.py` | 待完成 |
-| 实现五种调度策略 | 完成基本交换功能 | student.py | `py -3.12 demo.py --group 1 --size 20 --seed 42 --trace` | 待完成 |
-| 完成公开测试与自拟测试验证 | 完成交换机核心功能 | student.py、student_tests/test_switch.py | `py -3.12 -m unittest discover -s student_tests -v`、`py -3.12 run_public_tests.py` | 待完成 |
+| 编写系统规格与开发计划 | 阅读项目任务书和交换协议 | docs/SPEC.md、docs/PLAN.md | `git log -1 --oneline` | 已完成，提交编号033ecd5 |
+| 编写自拟测试 | 已提交系统规格与开发计划 | student_tests/test_switch.py | `py -3.12 -m unittest discover -s student_tests -v` | 已完成，提交编号98d0dba，初始失败记录已保存 |
+| 实现节点注册与服务发现 | 完成自拟测试及初始失败记录 | student.py | `py -3.12 run_public_tests.py` | 已完成，提交编号cb5297c |
+| 实现任务派发、结果交付与状态快照 | 完成节点注册与服务发现 | student.py、student_tests/check_stage1.py | `py -3.12 -m student_tests.check_stage1` | 已完成，第一阶段专项验收通过 |
+| 实现并发控制、等待队列与资源释放 | 完成基本任务接续 | student.py | `py -3.12 run_public_tests.py` | 基本功能已完成，相关自拟测试通过 |
+| 实现任务超时、取消、重复请求处理 | 完成任务状态管理 | student.py | `py -3.12 run_public_tests.py` | 重复请求处理已完成，超时与取消待完成 |
+| 实现节点故障改路及过期回执处理 | 完成资源管理 | student.py | `py -3.12 run_public_tests.py` | 基本功能已完成，相关自拟测试通过 |
+| 实现任务依赖及并行汇合 | 完成等待队列管理 | student.py | `py -3.12 run_public_tests.py` | 基本功能已完成，公开测试第22至24项通过 |
+| 实现五种调度策略 | 完成基本交换功能 | student.py | `py -3.12 demo.py --group 1 --size 20 --seed 42 --trace` | 已实现 static，其余四种策略待完成 |
+| 完成公开测试与自拟测试验证 | 完成交换机核心功能 | student.py、student_tests/test_switch.py | `py -3.12 -m unittest discover -s student_tests -v`、`py -3.12 run_public_tests.py` | 进行中，公开测试26/30，自拟测试2/3 |
 | 开发本地网页操作台 | 核心接口及状态快照可正常使用 | frontend/app.py、frontend/README.md | `py -3.12 -m frontend.app` | 待完成 |
 | 进行大规模仿真及自定义策略优化 | 完成五种调度策略 | student.py、results/ | `py -3.12 demo.py --group 8 --size 600 --seed 42` | 待完成 |
 | 完成调度策略对照实验 | 确定实验参数及控制变量 | results/compare.py、results/ | `py -3.12 -m results.compare` | 待完成 |
-| 整理 AI 协作记录与验收记录 | 根据实际开发过程持续记录 | docs/AI_LOG.md、docs/ACCEPTANCE.md | `git log --oneline` | 持续更新 |
+| 整理 AI 协作记录与验收记录 | 根据实际开发过程持续记录 | docs/AI_LOG.md、docs/ACCEPTANCE.md | `git log --oneline` | 已完成第一阶段记录，持续更新 |
 | 完成项目报告及最终提交 | 完成功能实现、测试与实验分析 | report/REPORT.docx 及相关项目文件 | `git status`、`git log -1 --oneline` | 待完成 |
 
 ## 一、自拟测试计划
