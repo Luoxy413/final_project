@@ -18,9 +18,9 @@
 | 实现五种调度策略 | 完成基本交换功能 | student.py | `py -3.12 demo.py --group 1 --size 20 --seed 42 --trace` | 已实现五种策略，版本ef9e435 |
 | 完成公开测试与自拟测试验证 | 完成交换机核心功能 | student.py、student_tests/test_switch.py | `py -3.12 -m unittest discover -s student_tests -v`、`py -3.12 run_public_tests.py` | 公开测试30/30，自拟测试3/3，专项回归6/6，受测版本ef9e435 |
 | 开发本地网页操作台 | 核心接口及状态快照可正常使用 | frontend/、student_tests/evidence/frontend_tests.txt | `py -3.12 -m frontend.app`、`py -3.12 -X utf8 -m frontend.check_console` | 已完成。人工核对六个场景的任务、拓扑与事件日志，自动化检查 10/10 通过，版本 9451788 |
-| 进行大规模仿真及自定义策略优化 | 完成五种调度策略 | student.py、results/ | `py -3.12 demo.py --group 8 --size 600 --seed 42` | 已运行两组仿真，待进一步对照验证 |
-| 完成调度策略对照实验 | 确定实验参数及控制变量 | results/compare.py、results/ | `py -3.12 -m results.compare` | 待完成 |
-| 整理 AI 协作记录与验收记录 | 根据实际开发过程持续记录 | docs/AI_LOG.md、docs/ACCEPTANCE.md | `git log --oneline` | 已记录至 9451788 的操作台验收，后续补充正式对照实验 |
+| 进行大规模仿真及自定义策略优化 | 完成五种调度策略 | student.py、results/ | `py -3.12 demo.py --group 8 --size 600 --seed 42` | 两组演示及四组对照实验均已完成。保留原权重，记录低容量场景下的局限，见 731b882 |
+| 完成调度策略对照实验 | 确定实验参数及控制变量 | results/compare.py、results/charts.py、results/data/、results/figures/ | `py -3.12 -m results.compare --check` | 已完成。21 个实验点共运行 84 次仿真，逐任务记录、汇总表和四张图复现一致，提交 731b882 |
+| 整理 AI 协作记录与验收记录 | 根据实际开发过程持续记录 | docs/AI_LOG.md、docs/ACCEPTANCE.md | `git log --oneline` | 已记录至 731b882 的对照实验及本机复现，后续补充报告与提交检查 |
 | 完成项目报告及最终提交 | 完成功能实现、测试与实验分析 | report/REPORT.docx 及相关项目文件 | `git status`、`git log -1 --oneline` | 待完成 |
 
 ## 一、自拟测试计划
@@ -46,7 +46,9 @@
 
 调整到达率时保持每个任务的允许时长不变。计算平均服务时延时仅统计成功任务。故障实验固定业务请求并记录故障发生时刻。单位成功任务成本包含失败及重试产生的费用，无成功任务时标记为无可用数据。
 
-保存原始数据、实验参数、随机种子、复现脚本及实验图表，每张图至少引用一组实测数据进行分析。
+实验提交为 `731b882`。前三组分别设置 8 个到达率、5 个节点数和 7 个故障比例，第四组采用教师的 Group 8 混合业务场景。每个实验点下，四种策略分别处理同一批 600 个请求，固定种子为 42。实验参数及复现方法见 [实验说明](../results/README.md)，本机复现输出保存在 `student_tests/evidence/experiment_check.txt`。
+
+报告中每张图至少引用一组实测数据解释趋势。分析时延时同步比较成功率，并说明 12 个节点下 custom 的时延较短但完成数较少这一现象。
 
 ## 三、验收与提交计划
 
