@@ -12,6 +12,9 @@
 | 自拟测试一：满载排队与资源释放（第一阶段） | 节点满载后任务进入等待队列，释放资源后按照入队顺序调度 | PASS。节点 A 同时执行两个任务，后续任务正确排队，资源释放后依次完成重新调度 | `py -3.12 -m unittest discover -s student_tests -p test_switch.py -v`，student_tests/evidence/stage1_tests.txt | cb5297c |
 | 自拟测试二：截止时间与完成时刻相同（第一阶段） | 到期事件优先处理，超时后释放资源并调度等待任务 | FAIL。任务 T1 到期时预期返回 expire 和 start 动作，实际返回空列表，尚未实现超时处理功能 | `py -3.12 -m unittest discover -s student_tests -p test_switch.py -v`，student_tests/evidence/stage1_tests.txt | cb5297c |
 | 自拟测试三：故障改路与旧回执（第一阶段） | 节点下线后重新派发任务，忽略旧回执及重复回执 | PASS。节点 A 下线后任务成功改派至 B，旧回执被忽略，有效回执只交付一次，重复回执未影响后续任务 | `py -3.12 -m unittest discover -s student_tests -p test_switch.py -v`，student_tests/evidence/stage1_tests.txt | cb5297c |
+| 第二阶段公开测试（超时与取消） | 超时或取消先产生终态动作，再派发等待任务 | 第25、26项通过，共28/30，基础功能46.67/50。第15项最小负载、第16项轮询仍未通过。 | `py -3.12 -X utf8 run_public_tests.py`，student_tests/evidence/stage2_public.txt | 5cd756b |
+| 自拟测试二及全组复测 | T1 在截止时刻到期，T2 接替执行，T1 的旧回执不能影响 T2 | 三项均通过。第6秒依次返回 expire T1 和 start T2 A，随后收到 T1 的回执时返回空列表。 | `py -3.12 -X utf8 -m unittest discover -s student_tests -p test_switch.py -v`，student_tests/evidence/after.txt | 5cd756b |
+| 第一阶段专项回归 | 注册、发现、指定节点派发、唯一交付、资源释放及快照仍应通过 | 六项均通过。首次回执交付一次，重复回执无动作，最终 active 为空。 | `py -3.12 -X utf8 -m student_tests.check_stage1`，student_tests/evidence/stage2_regression.txt | 5cd756b |
 
 ## 自拟测试失败原因分析
 
@@ -64,10 +67,20 @@
 
 初始自拟测试受测版本为98d0dba，第一阶段受测版本为cb5297c。
 
+## 第二阶段记录（超时与取消）
+
+初始受测版本为 `98d0dba`，初始失败日志在 `3cc277a` 提交。第一阶段受测版本为 `cb5297c`，本次受测版本为 `5cd756b`。下表对应 student_tests/evidence/ 中的三份自拟测试记录。
+
+| 自拟测试 | before.txt | stage1_tests.txt | after.txt |
+|---|---|---|---|
+| 满载排队与资源释放 | FAIL | PASS | PASS |
+| 截止时间与完成时刻相同 | FAIL | FAIL | PASS |
+| 故障改路与旧回执 | FAIL | PASS | PASS |
+
+第一阶段的截止边界测试在第6秒收到空列表。加入到期检查后，交换机先移除 T1，再派发 T2。此时 T1 已不在活动任务表内，因此同一时刻到达的完成回执不会再次交付。第11秒 T2 正常交付，活动任务表清空。
+
 ## 当前剩余问题
 
-1. 尚未实现任务超时及截止时间边界处理。
-2. 尚未实现任务取消及取消后的资源释放。
-3. 尚未完整实现 random、round_robin、least_load 和 custom 调度策略。
-4. 尚需完善复杂场景下的故障恢复、并发管理及任务依赖处理。
-5. 尚未完成交互操作台及调度策略对照实验。
+1. 第15、16项仍未通过。当前版本只按静态规则选路，需接入最小负载、轮询和随机策略，并实现自定义策略。
+2. 第17项仅验证唯一可用节点的情形，还需要验证多节点下的自定义选路。
+3. 继续验证故障恢复、并发和依赖管理，完成操作台、对照实验及报告。
